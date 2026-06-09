@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InvTrack</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Stores and vendors">
+        <div class="brand">
+          <div>
+            <h1>InvTrack</h1>
+            <p>Invoice calendar</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Stores</h2>
+          </div>
+          <form id="store-form" class="inline-form">
+            <input id="store-name" name="name" type="text" placeholder="Store name" autocomplete="off" required />
+            <button type="submit">Add</button>
+          </form>
+          <div id="store-list" class="store-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Vendors</h2>
+          </div>
+          <form id="vendor-form" class="vendor-form">
+            <input id="vendor-name" name="name" type="text" placeholder="Vendor name" autocomplete="off" required />
+            <div class="color-row">
+              <input id="vendor-color" name="color" type="color" value="#2563eb" aria-label="Vendor color" />
+              <input id="vendor-hex" name="hex" type="text" value="#2563eb" maxlength="7" aria-label="Vendor hex color" />
+            </div>
+            <button type="submit">Add vendor</button>
+          </form>
+          <div id="vendor-list" class="vendor-list"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p id="selected-store-label" class="eyebrow">No store selected</p>
+            <h2 id="month-label">Calendar</h2>
+          </div>
+          <div class="toolbar">
+            <button id="prev-month" type="button" class="icon-button" aria-label="Previous month" title="Previous month">‹</button>
+            <button id="today-month" type="button">Today</button>
+            <button id="next-month" type="button" class="icon-button" aria-label="Next month" title="Next month">›</button>
+            <button id="export-month" type="button" class="primary-button">Export PNG</button>
+          </div>
+        </header>
+
+        <section id="empty-state" class="empty-state">
+          <h2>Create or select a store</h2>
+          <p>Each store has its own vendor colors and invoice calendar.</p>
+        </section>
+
+        <section id="calendar-wrap" class="calendar-wrap hidden" aria-label="Invoice calendar">
+          <div class="weekday-row">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+          </div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+          <div id="legend" class="legend"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="day-dialog" class="day-dialog">
+      <form method="dialog" class="dialog-header">
+        <div>
+          <p class="eyebrow">Invoice day</p>
+          <h2 id="dialog-date">Date</h2>
+        </div>
+        <button class="icon-button" value="cancel" aria-label="Close" title="Close">×</button>
+      </form>
+      <form id="invoice-form" class="invoice-form">
+        <select id="invoice-vendor" required></select>
+        <button type="submit">Add invoice</button>
+      </form>
+      <div id="day-invoices" class="day-invoices"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
